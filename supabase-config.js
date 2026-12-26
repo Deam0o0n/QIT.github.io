@@ -1,5 +1,5 @@
 const SUPABASE_URL = 'https://your-project-ref.supabase.co';
-const SUPABASE_ANON_KEY = 'your-anon-key';
+const SUPABASE_ANON_KEY = 'sb_publishable_BabdS25MfUsxkAV8YkPhUA_ZX4usKds';
 
 let supabaseClient = null;
 
