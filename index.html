@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك الأسئلة الجامعي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+<div class="container nav-flex">
+<h1 class="logo">بنك الأسئلة الجامعي</h1>
+<nav class="nav-links">
+<a href="#" class="btn-nav active" onclick="showPage('home')">الرئيسية</a>
+<a href="#" class="btn-nav" onclick="showPage('upload')">رفع سؤال</a>
+<a href="#" class="btn-nav btn-admin" onclick="showPage('admin')">تسجيل دخول مشرف</a>
+</nav>
+<div class="mobile-toggle" id="mobileToggle">☰</div>
+</div>
+</header>
+
+<section id="home" class="page active page-section">
+<div class="container">
+<div class="filters-card">
+<h2>البحث والتصفية</h2>
+<div class="filter-row">
+<select id="filterDoctor" class="filter-select"><option value="">كل الأطباء</option></select>
+<select id="filterSubject" class="filter-select"><option value="">كل المواد</option></select>
+<select id="filterYear" class="filter-select"><option value="">كل السنوات/الفصول</option></select>
+<input type="text" id="searchInput" class="filter-input" placeholder="البحث باسم السؤال أو المادة...">
+</div>
+<div class="filter-actions">
+<button class="btn btn-primary" onclick="loadQuestions()">تطبيق التصفية</button>
+<button class="btn btn-outline" onclick="clearFilters()">إعادة الضبط</button>
+</div>
+</div>
+
+<div class="stats-row">
+<div class="stat-card"><div class="stat-number" id="statTotal">0</div><div class="stat-label">إجمالي الأسئلة</div></div>
+<div class="stat-card"><div class="stat-number" id="statApproved">0</div><div class="stat-label">أسئلة معتمدة</div></div>
+<div class="stat-card"><div class="stat-number" id="statDoctors">0</div><div class="stat-label">أطباء</div></div>
+<div class="stat-card"><div class="stat-number" id="statSubjects">0</div><div class="stat-label">مواد دراسية</div></div>
+</div>
+
+<div class="questions-grid" id="questionsGrid">
+<div class="empty-state" id="emptyState" style="display:none;">
+<p>لا توجد أسئلة متاحة حالياً.</p>
+</div>
+</div>
+
+<div class="pagination" id="pagination" style="display:none;">
+<button class="btn btn-outline" id="btnPrev" onclick="changePage(-1)">السابق</button>
+<span id="pageInfo">الصفحة 1 من 1</span>
+<button class="btn btn-outline" id="btnNext" onclick="changePage(1)">التالي</button>
+</div>
+</div>
+</section>
+
+<section id="upload" class="page page-section" style="display:none;">
+<div class="container max-width-form">
+<div class="card">
+<h2>رفع سؤال جديد</h2>
+<p class="hint">يمكنك رفع السؤال بدون تسجيل دخول. لن يتم نشر السؤال حتى يوافق عليه مشرف الموقع.</p>
+<form id="uploadForm">
+<div class="form-group">
+<label>اسم الدוקטور</label>
+<input type="text" name="doctor" required placeholder="مثال: د. أحمد محمد">
+</div>
+<div class="form-group">
+<label>المادة الدراسية</label>
+<input type="text" name="subject" required placeholder="مثال: قواعد بيانات">
+</div>
+<div class="form-group">
+<label>السنة أو الفصل الدراسي</label>
+<input type="text" name="year" required placeholder="مثال: السنة الثالثة - الفصل الثاني">
+</div>
+<div class="form-group">
+<label>عنوان السؤال</label>
+<input type="text" name="title" required placeholder="مثال: سؤال منتصف الفصل">
+</div>
+<div class="form-group">
+<label>وصف قصير (اختياري)</label>
+<textarea name="description" rows="3" placeholder="أي تفاصيل إضافية عن السؤال"></textarea>
+</div>
+<div class="form-group">
+<label>رفع ملف السؤال (صورة أو PDF)</label>
+<input type="file" name="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+</div>
+<div class="form-group">
+<label>اسمك (اختياري)</label>
+<input type="text" name="uploader" placeholder="اسم الطالب الرافع">
+</div>
+<button type="submit" class="btn btn-primary btn-full">إرسال السؤال للمراجعة</button>
+</form>
+<div id="uploadMsg" class="msg"></div>
+<a href="#" class="btn btn-outline btn-full" onclick="showPage('home')">العودة للرئيسية</a>
+</div>
+</div>
+</section>
+
+<section id="admin" class="page page-section" style="display:none;">
+<div class="container max-width-form">
+<div class="card">
+<div id="adminLogin">
+<h2>تسجيل دخول المشرف</h2>
+<form id="loginForm">
+<div class="form-group">
+<label>اسم المستخدم</label>
+<input type="text" name="username" required>
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" name="password" required>
+</div>
+<button type="submit" class="btn btn-primary btn-full">تسجيل الدخول</button>
+</form>
+<div id="loginMsg" class="msg error"></div>
+</div>
+
+<div id="adminDashboard" style="display:none;">
+<div class="admin-header">
+<h2>لوحة التحكم - المشرف</h2>
+<button class="btn btn-outline" onclick="logout()">تسجيل الخروج</button>
+</div>
+<div class="admin-stats">
+<div class="stat-card"><div class="stat-number" id="adminStatPending">0</div><div class="stat-label">انتظار الموافقة</div></div>
+<div class="stat-card"><div class="stat-number" id="adminStatApproved">0</div><div class="stat-label">معتمدة</div></div>
+<div class="stat-card"><div class="stat-number" id="adminStatRejected">0</div><div class="stat-label">مرفوضة</div></div>
+</div>
+
+<div class="admin-tabs">
+<button class="tab-btn active" onclick="showAdminTab('pending')">الأسئلة قيد المراجعة</button>
+<button class="tab-btn" onclick="showAdminTab('all')">جميع الأسئلة</button>
+</div>
+
+<div id="tabPending" class="admin-tab-content">
+<h3>الأسئلة بانتظار الموافقة</h3>
+<div class="table-wrap" id="pendingTable"></div>
+</div>
+
+<div id="tabAll" class="admin-tab-content" style="display:none;">
+<h3>جميع الأسئلة</h3>
+<div class="table-wrap" id="allTable"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div id="codeGate" class="code-gate">
+  <div class="code-gate-content">
+    <h2>رمز الدخول</h2>
+    <p>يرجى إدخال رمز الدخول للدخول إلى موقع بنك الأسئلة</p>
+    <div class="form-group">
+      <label>الرمز</label>
+      <input type="text" id="accessCodeInput" placeholder="أدخل الرمز هنا" maxlength="50">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="validateAccessCode()">دخول</button>
+    <div id="gateMsg" class="msg error"></div>
+  </div>
+</div>
+
+<footer>
+<div class="container">
+<p>بنك الأسئلة الجامعي - مشروع college &copy; <span id="year"></span></p>
+<p class="small">استضافة مجانية وقاعدة بيانات مجانية عبر Supabase</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

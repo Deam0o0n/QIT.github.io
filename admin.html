@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة - بنك الأسئلة الجامعي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+<div class="container nav-flex">
+<h1 class="logo">لوحة التحكم - المشرف</h1>
+<nav class="nav-links">
+<a href="index.html" class="btn-nav">الذهاب للموقع</a>
+<a href="#" class="btn-nav btn-admin" onclick="logout()">تسجيل الخروج</a>
+</nav>
+</div>
+</header>
+
+<section class="page page-section">
+<div class="container max-width-form">
+<div class="card">
+<div id="adminLogin">
+<h2>تسجيل دخول المشرف</h2>
+<form id="loginForm">
+<div class="form-group">
+<label>اسم المستخدم</label>
+<input type="text" name="username" required>
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" name="password" required>
+</div>
+<button type="submit" class="btn btn-primary btn-full">تسجيل الدخول</button>
+</form>
+<div id="loginMsg" class="msg error"></div>
+<p class="small">ليس لديك حساب؟ تواصل مع المشرف الرئيسي لإنشاء حساب لك.</p>
+</div>
+
+<div id="adminDashboard" style="display:none;">
+<div class="admin-header">
+<h2>لوحة التحكم</h2>
+<button class="btn btn-outline" onclick="logout()">تسجيل الخروج</button>
+</div>
+<div class="admin-stats">
+<div class="stat-card"><div class="stat-number" id="adminStatPending">0</div><div class="stat-label">انتظار الموافقة</div></div>
+<div class="stat-card"><div class="stat-number" id="adminStatApproved">0</div><div class="stat-label">معتمدة</div></div>
+<div class="stat-card"><div class="stat-number" id="adminStatRejected">0</div><div class="stat-label">مرفوضة</div></div>
+</div>
+<div class="admin-tabs">
+<button class="tab-btn active" onclick="showAdminTab('pending')">الأسئلة قيد المراجعة</button>
+<button class="tab-btn" onclick="showAdminTab('all')">جميع الأسئلة</button>
+<button class="tab-btn" onclick="showAdminTab('codes')">إدارة رموز الدخول</button>
+</div>
+<div id="tabPending" class="admin-tab-content">
+<h3>الأسئلة بانتظار الموافقة</h3>
+<div class="table-wrap" id="pendingTable"></div>
+</div>
+<div id="tabAll" class="admin-tab-content" style="display:none;">
+<h3>جميع الأسئلة</h3>
+<div class="table-wrap" id="allTable"></div>
+</div>
+<div id="tabCodes" class="admin-tab-content" style="display:none;">
+<div class="card" style="margin-bottom:20px;">
+<h3>توليد رمز دخول جديد</h3>
+<form id="generateCodeForm">
+<div class="form-group">
+<label>الرمز (اختياري - سيتم توليده تلقائياً إذا تركته فارغاً)</label>
+<input type="text" name="code" placeholder="مثال: STUDENT2026">
+</div>
+<div class="form-group">
+<label>أقصى عدد استخدامات</label>
+<input type="number" name="max_uses" value="1" min="1">
+</div>
+<div class="form-group">
+<label>تاريخ انتهاء الصلاحية (اختياري)</label>
+<input type="datetime-local" name="expires_at">
+</div>
+<button type="submit" class="btn btn-primary btn-full">توليد الرمز</button>
+</form>
+<div id="genMsg" class="msg"></div>
+</div>
+<h3>قائمة الرموز</h3>
+<div class="table-wrap" id="codesTable"></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>بنك الأسئلة الجامعي - لوحة الإدارة &copy; <span id="year"></span></p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
