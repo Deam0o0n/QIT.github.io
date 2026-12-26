@@ -1,5 +1,5 @@
 const SUPABASE_URL = 'https://ftgflrzyheqcrdevcnxy.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_BabdS25MfUsxkAV8YkPhUA_ZX4usKds';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0Z2Zscnp5aGVxY3JkZXZjbnh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMjA1NjYsImV4cCI6MjExMzg5NjU2Nn0.cY17rEVa2Ens_FR0LM6uytEnEnmC7mblHFd7Ra7sfWc';
 
 let supabaseClient = null;
 
